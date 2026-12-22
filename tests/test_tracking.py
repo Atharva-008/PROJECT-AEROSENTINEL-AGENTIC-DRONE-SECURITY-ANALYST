@@ -35,3 +35,16 @@ def test_ai_analyst_answers_grounded_repeated_query(temp_db: Database, orchestra
     assert "Blue Pickup Truck" in resp.answer
     assert len(resp.evidence_frame_ids) >= 3
     assert len(resp.related_object_ids) >= 1
+
+
+def test_all_suggested_analyst_questions_succeed(temp_db: Database, orchestrator: SimulationOrchestrator) -> None:
+    from src.ai_analyst import SUGGESTED_QUESTIONS
+
+    session, _ = orchestrator.process_all_frames("FULL_PATROL", reset_existing=True)
+    analyst = SecurityAnalyst(temp_db)
+    for q in SUGGESTED_QUESTIONS:
+        resp = analyst.ask(session["session_id"], q)
+        assert resp.answer and len(resp.answer.strip()) > 10
+
+    unknown = analyst.ask(session["session_id"], "Did a helicopter or submarine appear?")
+    assert "does **not**" in unknown.answer.lower() or "insufficient" in unknown.answer.lower()

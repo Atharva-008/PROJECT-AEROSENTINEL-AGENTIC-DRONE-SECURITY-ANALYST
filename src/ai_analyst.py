@@ -77,7 +77,15 @@ def _extract_relevant_context(db: Database, session_id: str, question: str) -> d
 
     q = question.lower()
     matched_frames = []
-    keywords = [w for w in re.findall(r"[a-z0-9]+", q) if len(w) > 3]
+    stopwords = {
+        "what", "when", "where", "which", "were", "there", "that", "this", "these",
+        "those", "have", "been", "with", "from", "about", "into", "over", "under",
+        "after", "before", "during", "appear", "appeared", "appears", "show", "tell",
+        "many", "much", "does", "didn", "anyone", "anything", "today", "still",
+        "more", "than", "once", "happened", "detected", "near", "color", "zone",
+        "frame", "frames", "event", "events", "alert", "alerts", "session",
+    }
+    keywords = [w for w in re.findall(r"[a-z0-9]+", q) if len(w) > 3 and w not in stopwords]
     for f in frames:
         hay = " ".join([
             f["frame_id"],
@@ -87,7 +95,7 @@ def _extract_relevant_context(db: Database, session_id: str, question: str) -> d
             " ".join(f["activity_labels"]),
             " ".join(f["track_ids"]),
         ]).lower()
-        if any(kw in hay for kw in keywords):
+        if keywords and any(re.search(rf"\b{re.escape(kw)}\b", hay) for kw in keywords):
             matched_frames.append(f)
 
     return {
@@ -180,7 +188,7 @@ class SecurityAnalyst:
             )
 
         # Build deterministic fallback answer first (also acts as verified grounding anchor)
-        fallback = self._deterministic_answer(question, ctx)
+        fallback = self._deterministic_answer(question, ctx, session_id)
 
         if status["live_llm_active"]:
             api_key, model = get_gemini_config()
@@ -273,7 +281,12 @@ class SecurityAnalyst:
         )
         return response.text.strip() if response and response.text else None
 
-    def _deterministic_answer(self, question: str, ctx: dict[str, Any]) -> AnalystResponse:
+    def _deterministic_answer(
+        self,
+        question: str,
+        ctx: dict[str, Any],
+        session_id: str = "",
+    ) -> AnalystResponse:
         q = question.lower()
         frames = ctx["frames"]
         objects = ctx["objects"]
