@@ -35,24 +35,44 @@ html, body, .stApp {
     background-size: 26px 26px !important;
 }
 
-/* Hide default Streamlit chrome while keeping sidebar toggle accessible */
-#MainMenu, footer, [data-testid="stDecoration"], [data-testid="stToolbar"] {
+/* Hide default Streamlit chrome while keeping sidebar toggle fully accessible */
+#MainMenu,
+footer,
+[data-testid="stDecoration"],
+[data-testid="stAppDeployButton"],
+[data-testid="stStatusWidget"],
+[data-testid="stToolbarActions"] {
     display: none !important;
 }
 header[data-testid="stHeader"] {
     background: transparent !important;
-    height: 2.2rem !important;
+    height: 2.6rem !important;
+    pointer-events: none !important;
 }
+header[data-testid="stHeader"] button,
+[data-testid="stExpandSidebarButton"],
+[data-testid="collapsedControl"],
+[data-testid="stSidebarCollapseButton"] {
+    pointer-events: auto !important;
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: var(--accent) !important;
+}
+[data-testid="stExpandSidebarButton"],
 [data-testid="collapsedControl"] {
-    color: var(--text-secondary) !important;
+    background: rgba(17, 17, 17, 0.92) !important;
+    border: 1px solid var(--accent-border) !important;
+    border-radius: 0px !important;
+    margin: 0.45rem 0 0 0.5rem !important;
 }
 
 /* Main container spacing */
 .block-container {
     padding-top: 1.15rem !important;
     padding-bottom: 3rem !important;
-    padding-left: 2.4rem !important;
-    padding-right: 2.4rem !important;
+    padding-left: 2.2rem !important;
+    padding-right: 2.2rem !important;
     max-width: 1480px !important;
 }
 
@@ -87,12 +107,21 @@ code, pre, .as-mono {
     font-family: var(--font-mono) !important;
 }
 
-/* Sidebar — dark editorial rail */
+/* Sidebar — dark editorial rail (only enforce width when expanded) */
 section[data-testid="stSidebar"] {
     background-color: var(--bg-muted) !important;
     border-right: 1px solid var(--border-hairline) !important;
+}
+section[data-testid="stSidebar"][aria-expanded="true"] {
     min-width: 248px !important;
     max-width: 264px !important;
+}
+section[data-testid="stSidebar"][aria-expanded="false"] {
+    min-width: 0 !important;
+    max-width: 0 !important;
+    width: 0 !important;
+    border-right: none !important;
+    overflow: hidden !important;
 }
 section[data-testid="stSidebar"] > div:first-child {
     padding-top: 1.2rem !important;
