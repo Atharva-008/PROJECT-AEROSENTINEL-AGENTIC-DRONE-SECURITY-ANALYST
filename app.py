@@ -82,20 +82,15 @@ def _get_services() -> tuple[Database, SimulationOrchestrator, FrameIndexer, Sec
 db, orchestrator, indexer, analyst, policy = _get_services()
 
 
-# Seed default FULL_PATROL session once if database is completely empty so
-# evaluators immediately see a realistic, live SQLite-backed command center.
+# Always start a newly opened session in the clean initial READY state (0 frames processed)
+# until the operator clicks Run Simulation or steps through Live Operations.
 def _ensure_session_state() -> None:
     if "active_scenario_id" not in st.session_state:
         st.session_state.active_scenario_id = "FULL_PATROL"
     if "active_session_id" not in st.session_state:
-        latest = db.get_latest_session()
-        if latest:
-            st.session_state.active_session_id = latest["session_id"]
-            st.session_state.active_scenario_id = latest["scenario_id"]
-        else:
-            session, _ = orchestrator.process_all_frames("FULL_PATROL", reset_existing=True)
-            st.session_state.active_session_id = session["session_id"]
-            st.session_state.active_scenario_id = session["scenario_id"]
+        session = orchestrator.create_session("FULL_PATROL", reset_existing=True)
+        st.session_state.active_session_id = session["session_id"]
+        st.session_state.active_scenario_id = session["scenario_id"]
     if "sim_autoplay" not in st.session_state:
         st.session_state.sim_autoplay = False
     if "sim_speed" not in st.session_state:
@@ -339,8 +334,8 @@ if page == "OVERVIEW":
 
     if not frames:
         render_html(render_empty_state(
-                "Session Reset — Ready for Patrol",
-                "Click 'RUN FULL SIMULATION' above or switch to LIVE OPERATIONS to process frames step-by-step.",
+                "Standing By — Ready for Simulation",
+                "Click 'RUN SIMULATION' above or open LIVE OPERATIONS to process frames step-by-step.",
             ))
     else:
         col_a, col_b = st.columns([1.15, 1.0], gap="large")
