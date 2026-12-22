@@ -1,0 +1,540 @@
+{
+  "property": {
+    "name": "Northgate Industrial Logistics Park",
+    "code": "NG-ILP-01",
+    "location_note": "Simulated Industrial Facility — Synthetic Telemetry Grid",
+    "zones": [
+      "Main Entrance Gate",
+      "Parking Area",
+      "Warehouse",
+      "Restricted Zone",
+      "Loading and Unloading Area",
+      "Perimeter Fencing",
+      "Administrative Building"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "FULL_PATROL",
+      "name": "Full 24-Hour Security Patrol",
+      "code": "SCN-ALL",
+      "summary": "Complete 30-frame patrol integrating authorised daytime work, repeated vehicle tracking, midnight gate loitering, restricted-zone intrusion, and a drone telemetry anomaly.",
+      "frames": [
+        {
+          "frame_id": "FRM-001",
+          "timestamp": "2026-12-22T07:10:00Z",
+          "zone": "Main Entrance Gate",
+          "lighting": "DAYLIGHT",
+          "description": "Routine morning patrol sweep over the main entrance gate. Boom barrier closed, security booth occupied by authorised gate officer in high-visibility uniform.",
+          "observations": [
+            {
+              "object_class": "person",
+              "subtype": "guard",
+              "label": "Authorised Gate Officer",
+              "signature_key": "person:guard:badge-g01",
+              "activity": "stationed_duty",
+              "authorized": true,
+              "attributes": {"role": "Security Officer", "attire": "high-vis vest", "badge_status": "verified"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T07:10:00Z", "latitude": 18.5191, "longitude": 73.8534, "altitude_m": 42.0, "speed_mps": 4.2, "heading_deg": 85.0, "battery_pct": 98.0, "signal_dbm": -55, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-002",
+          "timestamp": "2026-12-22T07:35:00Z",
+          "zone": "Administrative Building",
+          "lighting": "DAYLIGHT",
+          "description": "Clear aerial view of the administrative building courtyard. Authorised facility worker carrying clipboard walking briskly toward the main lobby entrance.",
+          "observations": [
+            {
+              "object_class": "person",
+              "subtype": "worker",
+              "label": "Authorised Facility Worker (A)",
+              "signature_key": "person:worker:badge-w104",
+              "activity": "entering",
+              "authorized": true,
+              "attributes": {"role": "Facility Staff", "attire": "blue lanyard & hard hat", "badge_status": "verified"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T07:35:00Z", "latitude": 18.5195, "longitude": 73.8581, "altitude_m": 46.5, "speed_mps": 5.0, "heading_deg": 120.0, "battery_pct": 95.0, "signal_dbm": -57, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-003",
+          "timestamp": "2026-12-22T08:05:00Z",
+          "zone": "Warehouse",
+          "lighting": "DAYLIGHT",
+          "description": "Warehouse bay door 2 open during standard shift. Authorised warehouse worker in yellow safety vest guiding a pallet inspection near the doorway.",
+          "observations": [
+            {
+              "object_class": "person",
+              "subtype": "worker",
+              "label": "Authorised Warehouse Worker",
+              "signature_key": "person:worker:badge-w207",
+              "activity": "inspection",
+              "authorized": true,
+              "attributes": {"role": "Warehouse Staff", "attire": "yellow high-vis vest", "badge_status": "verified"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T08:05:00Z", "latitude": 18.5224, "longitude": 73.8548, "altitude_m": 38.0, "speed_mps": 3.5, "heading_deg": 180.0, "battery_pct": 92.0, "signal_dbm": -58, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-004",
+          "timestamp": "2026-12-22T08:30:00Z",
+          "zone": "Loading and Unloading Area",
+          "lighting": "DAYLIGHT",
+          "description": "White delivery van backed into Loading Bay 1 for scheduled freight drop-off. Rear doors open with authorised dock staff unloading crates.",
+          "observations": [
+            {
+              "object_class": "vehicle",
+              "subtype": "van",
+              "label": "White Delivery Van (MH-12-DX-4410)",
+              "signature_key": "vehicle:van:white:4410",
+              "activity": "loading",
+              "authorized": true,
+              "attributes": {"color": "white", "vehicle_type": "van", "plate_partial": "MH-12-DX-4410", "markings": "standard logistics fleet"}
+            },
+            {
+              "object_class": "person",
+              "subtype": "worker",
+              "label": "Authorised Warehouse Worker",
+              "signature_key": "person:worker:badge-w207",
+              "activity": "unloading",
+              "authorized": true,
+              "attributes": {"role": "Warehouse Staff", "attire": "yellow high-vis vest", "badge_status": "verified"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T08:30:00Z", "latitude": 18.5221, "longitude": 73.8573, "altitude_m": 40.0, "speed_mps": 4.0, "heading_deg": 210.0, "battery_pct": 89.0, "signal_dbm": -59, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-005",
+          "timestamp": "2026-12-22T09:00:00Z",
+          "zone": "Perimeter Fencing",
+          "lighting": "DAYLIGHT",
+          "description": "North perimeter fencing line inspected end-to-end. No breaches, ladders, or anomalies detected along fence line; clear visibility.",
+          "observations": [],
+          "telemetry": {"timestamp": "2026-12-22T09:00:00Z", "latitude": 18.5248, "longitude": 73.8555, "altitude_m": 52.0, "speed_mps": 8.4, "heading_deg": 90.0, "battery_pct": 86.0, "signal_dbm": -61, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-006",
+          "timestamp": "2026-12-22T09:20:00Z",
+          "zone": "Parking Area",
+          "lighting": "DAYLIGHT",
+          "description": "Silver sedan pulling smoothly into employee parking slot B-04 near the administrative walkway. Normal morning arrival traffic.",
+          "observations": [
+            {
+              "object_class": "vehicle",
+              "subtype": "sedan",
+              "label": "Silver Sedan (MH-14-AK-1182)",
+              "signature_key": "vehicle:sedan:silver:1182",
+              "activity": "parking",
+              "authorized": true,
+              "attributes": {"color": "silver", "vehicle_type": "sedan", "plate_partial": "MH-14-AK-1182", "markings": "employee decal"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T09:20:00Z", "latitude": 18.5194, "longitude": 73.8558, "altitude_m": 48.0, "speed_mps": 5.5, "heading_deg": 140.0, "battery_pct": 83.0, "signal_dbm": -57, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-007",
+          "timestamp": "2026-12-22T10:00:00Z",
+          "zone": "Main Entrance Gate",
+          "lighting": "DAYLIGHT",
+          "description": "Blue pickup truck with roof rack and partial plate 7729 pausing outside the main entrance gate before turning onto the access road. Driver did not present a fleet pass.",
+          "observations": [
+            {
+              "object_class": "vehicle",
+              "subtype": "pickup_truck",
+              "label": "Blue Pickup Truck (7729)",
+              "signature_key": "vehicle:pickup_truck:blue:7729",
+              "activity": "approaching_gate",
+              "authorized": false,
+              "attributes": {"color": "blue", "vehicle_type": "pickup truck", "plate_partial": "7729", "markings": "black roof rack, open bed"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T10:00:00Z", "latitude": 18.5190, "longitude": 73.8535, "altitude_m": 39.5, "speed_mps": 3.0, "heading_deg": 265.0, "battery_pct": 80.0, "signal_dbm": -56, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-008",
+          "timestamp": "2026-12-22T10:25:00Z",
+          "zone": "Warehouse",
+          "lighting": "DAYLIGHT",
+          "description": "Warehouse exterior lane clear. Routine forklift movement operated by authorised staff moving stacked pallets toward Bay 3.",
+          "observations": [
+            {
+              "object_class": "vehicle",
+              "subtype": "forklift",
+              "label": "Yellow Electric Forklift (FL-02)",
+              "signature_key": "vehicle:forklift:yellow:fl02",
+              "activity": "moving_cargo",
+              "authorized": true,
+              "attributes": {"color": "yellow", "vehicle_type": "forklift", "markings": "internal fleet FL-02"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T10:25:00Z", "latitude": 18.5226, "longitude": 73.8551, "altitude_m": 44.0, "speed_mps": 4.8, "heading_deg": 45.0, "battery_pct": 77.0, "signal_dbm": -58, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-009",
+          "timestamp": "2026-12-22T11:00:00Z",
+          "zone": "Restricted Zone",
+          "lighting": "DAYLIGHT",
+          "description": "Clear sweep of the Restricted Zone high-voltage and chemical storage enclosure. Warning signage visible and access gate locked.",
+          "observations": [],
+          "telemetry": {"timestamp": "2026-12-22T11:00:00Z", "latitude": 18.5229, "longitude": 73.8590, "altitude_m": 55.0, "speed_mps": 6.2, "heading_deg": 180.0, "battery_pct": 74.0, "signal_dbm": -62, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-010",
+          "timestamp": "2026-12-22T11:30:00Z",
+          "zone": "Administrative Building",
+          "lighting": "DAYLIGHT",
+          "description": "Midday pedestrian activity along administrative building terrace. Authorised facility worker returning after lunch break; no unusual items.",
+          "observations": [
+            {
+              "object_class": "person",
+              "subtype": "worker",
+              "label": "Authorised Facility Worker (A)",
+              "signature_key": "person:worker:badge-w104",
+              "activity": "walking",
+              "authorized": true,
+              "attributes": {"role": "Facility Staff", "attire": "blue lanyard & hard hat", "badge_status": "verified"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T11:30:00Z", "latitude": 18.5196, "longitude": 73.8582, "altitude_m": 47.0, "speed_mps": 4.1, "heading_deg": 300.0, "battery_pct": 71.0, "signal_dbm": -57, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-011",
+          "timestamp": "2026-12-22T12:00:00Z",
+          "zone": "Parking Area",
+          "lighting": "DAYLIGHT",
+          "description": "Same blue pickup truck with black roof rack and partial plate 7729 observed parked near the north corner of the parking area facing the warehouse alley.",
+          "observations": [
+            {
+              "object_class": "vehicle",
+              "subtype": "pickup_truck",
+              "label": "Blue Pickup Truck (7729)",
+              "signature_key": "vehicle:pickup_truck:blue:7729",
+              "activity": "parked_observation",
+              "authorized": false,
+              "attributes": {"color": "blue", "vehicle_type": "pickup truck", "plate_partial": "7729", "markings": "black roof rack, open bed"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T12:00:00Z", "latitude": 18.5197, "longitude": 73.8562, "altitude_m": 41.0, "speed_mps": 2.4, "heading_deg": 15.0, "battery_pct": 68.0, "signal_dbm": -58, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-012",
+          "timestamp": "2026-12-22T12:40:00Z",
+          "zone": "Loading and Unloading Area",
+          "lighting": "DAYLIGHT",
+          "description": "White delivery van departing Loading Bay 1 toward the exit lane. Bay shutters closed neatly behind the vehicle.",
+          "observations": [
+            {
+              "object_class": "vehicle",
+              "subtype": "van",
+              "label": "White Delivery Van (MH-12-DX-4410)",
+              "signature_key": "vehicle:van:white:4410",
+              "activity": "departing",
+              "authorized": true,
+              "attributes": {"color": "white", "vehicle_type": "van", "plate_partial": "MH-12-DX-4410", "markings": "standard logistics fleet"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T12:40:00Z", "latitude": 18.5218, "longitude": 73.8569, "altitude_m": 43.0, "speed_mps": 6.0, "heading_deg": 240.0, "battery_pct": 65.0, "signal_dbm": -60, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-013",
+          "timestamp": "2026-12-22T13:20:00Z",
+          "zone": "Perimeter Fencing",
+          "lighting": "DAYLIGHT",
+          "description": "West perimeter fence inspection complete. Vegetation clear, cameras unobstructed, fencing intact.",
+          "observations": [],
+          "telemetry": {"timestamp": "2026-12-22T13:20:00Z", "latitude": 18.5220, "longitude": 73.8524, "altitude_m": 50.0, "speed_mps": 9.1, "heading_deg": 0.0, "battery_pct": 62.0, "signal_dbm": -61, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-014",
+          "timestamp": "2026-12-22T14:10:00Z",
+          "zone": "Loading and Unloading Area",
+          "lighting": "DAYLIGHT",
+          "description": "Blue pickup truck with black roof rack and partial plate 7729 observed driving slowly past Loading Bay 3 without stopping to sign in at the dock office.",
+          "observations": [
+            {
+              "object_class": "vehicle",
+              "subtype": "pickup_truck",
+              "label": "Blue Pickup Truck (7729)",
+              "signature_key": "vehicle:pickup_truck:blue:7729",
+              "activity": "cruising_slowly",
+              "authorized": false,
+              "attributes": {"color": "blue", "vehicle_type": "pickup truck", "plate_partial": "7729", "markings": "black roof rack, open bed"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T14:10:00Z", "latitude": 18.5222, "longitude": 73.8576, "altitude_m": 37.5, "speed_mps": 4.0, "heading_deg": 95.0, "battery_pct": 59.0, "signal_dbm": -59, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-015",
+          "timestamp": "2026-12-22T15:00:00Z",
+          "zone": "Warehouse",
+          "lighting": "DAYLIGHT",
+          "description": "Routine afternoon scan of warehouse roof and apron. Authorised warehouse worker checking fire exit door latch near south corner.",
+          "observations": [
+            {
+              "object_class": "person",
+              "subtype": "worker",
+              "label": "Authorised Warehouse Worker",
+              "signature_key": "person:worker:badge-w207",
+              "activity": "safety_check",
+              "authorized": true,
+              "attributes": {"role": "Warehouse Staff", "attire": "yellow high-vis vest", "badge_status": "verified"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T15:00:00Z", "latitude": 18.5220, "longitude": 73.8549, "altitude_m": 45.0, "speed_mps": 3.8, "heading_deg": 170.0, "battery_pct": 56.0, "signal_dbm": -57, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-016",
+          "timestamp": "2026-12-22T16:15:00Z",
+          "zone": "Main Entrance Gate",
+          "lighting": "DAYLIGHT",
+          "description": "Green utility service truck entering main entrance gate with scheduled electrical maintenance permit verified on arrival.",
+          "observations": [
+            {
+              "object_class": "vehicle",
+              "subtype": "utility_truck",
+              "label": "Green Utility Truck (UTIL-09)",
+              "signature_key": "vehicle:utility_truck:green:util09",
+              "activity": "entering",
+              "authorized": true,
+              "attributes": {"color": "green", "vehicle_type": "utility truck", "markings": "maintenance contractor"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T16:15:00Z", "latitude": 18.5191, "longitude": 73.8536, "altitude_m": 41.5, "speed_mps": 4.4, "heading_deg": 75.0, "battery_pct": 53.0, "signal_dbm": -56, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-017",
+          "timestamp": "2026-12-22T17:45:00Z",
+          "zone": "Parking Area",
+          "lighting": "DUSK",
+          "description": "Dusk sweep of employee parking area. Silver sedan exiting lot at shift change; floodlights beginning to illuminate rows A through D.",
+          "observations": [
+            {
+              "object_class": "vehicle",
+              "subtype": "sedan",
+              "label": "Silver Sedan (MH-14-AK-1182)",
+              "signature_key": "vehicle:sedan:silver:1182",
+              "activity": "departing",
+              "authorized": true,
+              "attributes": {"color": "silver", "vehicle_type": "sedan", "plate_partial": "MH-14-AK-1182", "markings": "employee decal"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-22T17:45:00Z", "latitude": 18.5193, "longitude": 73.8555, "altitude_m": 49.0, "speed_mps": 5.8, "heading_deg": 230.0, "battery_pct": 50.0, "signal_dbm": -58, "flight_mode": "AUTONOMOUS_PATROL"}
+        },
+        {
+          "frame_id": "FRM-018",
+          "timestamp": "2026-12-22T19:15:00Z",
+          "zone": "Administrative Building",
+          "lighting": "NIGHT",
+          "description": "Evening security check outside administrative building. Exterior lights active, lobby doors locked, no pedestrians present.",
+          "observations": [],
+          "telemetry": {"timestamp": "2026-12-22T19:15:00Z", "latitude": 18.5196, "longitude": 73.8580, "altitude_m": 46.0, "speed_mps": 6.0, "heading_deg": 350.0, "battery_pct": 48.0, "signal_dbm": -59, "flight_mode": "NIGHT_THERMAL"}
+        },
+        {
+          "frame_id": "FRM-019",
+          "timestamp": "2026-12-22T20:30:00Z",
+          "zone": "Warehouse",
+          "lighting": "NIGHT",
+          "description": "Thermal pass over warehouse bays 1–4. All rolling shutters verified closed and ambient heat signatures normal.",
+          "observations": [],
+          "telemetry": {"timestamp": "2026-12-22T20:30:00Z", "latitude": 18.5223, "longitude": 73.8547, "altitude_m": 44.0, "speed_mps": 7.0, "heading_deg": 180.0, "battery_pct": 45.0, "signal_dbm": -60, "flight_mode": "NIGHT_THERMAL"}
+        },
+        {
+          "frame_id": "FRM-020",
+          "timestamp": "2026-12-22T21:45:00Z",
+          "zone": "Perimeter Fencing",
+          "lighting": "NIGHT",
+          "description": "East perimeter fencing illuminated by pole lights. No motion detected adjacent to the boundary wire prior to restricted hours.",
+          "observations": [],
+          "telemetry": {"timestamp": "2026-12-22T21:45:00Z", "latitude": 18.5218, "longitude": 73.8590, "altitude_m": 48.0, "speed_mps": 8.0, "heading_deg": 0.0, "battery_pct": 42.0, "signal_dbm": -63, "flight_mode": "NIGHT_THERMAL"}
+        },
+        {
+          "frame_id": "FRM-021",
+          "timestamp": "2026-12-22T22:50:00Z",
+          "zone": "Loading and Unloading Area",
+          "lighting": "NIGHT",
+          "description": "After-hours thermal sweep of loading and unloading dock. Dock aprons empty and security chains secured across bays.",
+          "observations": [],
+          "telemetry": {"timestamp": "2026-12-22T22:50:00Z", "latitude": 18.5220, "longitude": 73.8572, "altitude_m": 42.0, "speed_mps": 5.5, "heading_deg": 200.0, "battery_pct": 39.0, "signal_dbm": -60, "flight_mode": "NIGHT_THERMAL"}
+        },
+        {
+          "frame_id": "FRM-022",
+          "timestamp": "2026-12-22T23:45:00Z",
+          "zone": "Warehouse",
+          "lighting": "NIGHT",
+          "description": "Late-night inspection of warehouse east corridor. No open doors or unauthorised vehicles observed.",
+          "observations": [],
+          "telemetry": {"timestamp": "2026-12-22T23:45:00Z", "latitude": 18.5225, "longitude": 73.8552, "altitude_m": 45.0, "speed_mps": 6.4, "heading_deg": 110.0, "battery_pct": 36.0, "signal_dbm": -61, "flight_mode": "NIGHT_THERMAL"}
+        },
+        {
+          "frame_id": "FRM-023",
+          "timestamp": "2026-12-23T00:40:00Z",
+          "zone": "Main Entrance Gate",
+          "lighting": "NIGHT",
+          "description": "Unidentified person wearing a dark hooded jacket detected near the closed main entrance gate turnstile during restricted midnight hours.",
+          "observations": [
+            {
+              "object_class": "person",
+              "subtype": "unknown_person",
+              "label": "Unidentified Person (Dark Hoodie)",
+              "signature_key": "person:unknown:dark-hoodie-g01",
+              "activity": "loitering",
+              "authorized": false,
+              "attributes": {"attire": "dark hooded jacket", "badge_status": "unverified", "carrying": "none visible"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-23T00:40:00Z", "latitude": 18.5190, "longitude": 73.8534, "altitude_m": 32.0, "speed_mps": 1.2, "heading_deg": 270.0, "battery_pct": 34.0, "signal_dbm": -58, "flight_mode": "NIGHT_TRACKING"}
+        },
+        {
+          "frame_id": "FRM-024",
+          "timestamp": "2026-12-23T00:42:00Z",
+          "zone": "Main Entrance Gate",
+          "lighting": "NIGHT",
+          "description": "Same unidentified person in dark hooded jacket remains pacing beside the main entrance gate keypad panel, inspecting gate hinges.",
+          "observations": [
+            {
+              "object_class": "person",
+              "subtype": "unknown_person",
+              "label": "Unidentified Person (Dark Hoodie)",
+              "signature_key": "person:unknown:dark-hoodie-g01",
+              "activity": "loitering",
+              "authorized": false,
+              "attributes": {"attire": "dark hooded jacket", "badge_status": "unverified", "carrying": "none visible"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-23T00:42:00Z", "latitude": 18.5191, "longitude": 73.8535, "altitude_m": 30.0, "speed_mps": 0.8, "heading_deg": 265.0, "battery_pct": 32.0, "signal_dbm": -57, "flight_mode": "NIGHT_TRACKING"}
+        },
+        {
+          "frame_id": "FRM-025",
+          "timestamp": "2026-12-23T00:44:30Z",
+          "zone": "Main Entrance Gate",
+          "lighting": "NIGHT",
+          "description": "Unidentified person in dark hooded jacket still lingering at the main entrance gate perimeter after 4.5 minutes. Appears to shine a pocket light toward the lock.",
+          "observations": [
+            {
+              "object_class": "person",
+              "subtype": "unknown_person",
+              "label": "Unidentified Person (Dark Hoodie)",
+              "signature_key": "person:unknown:dark-hoodie-g01",
+              "activity": "loitering",
+              "authorized": false,
+              "attributes": {"attire": "dark hooded jacket", "badge_status": "unverified", "carrying": "small flashlight"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-23T00:44:30Z", "latitude": 18.5190, "longitude": 73.8535, "altitude_m": 28.5, "speed_mps": 0.5, "heading_deg": 260.0, "battery_pct": 30.0, "signal_dbm": -56, "flight_mode": "NIGHT_TRACKING"}
+        },
+        {
+          "frame_id": "FRM-026",
+          "timestamp": "2026-12-23T00:46:30Z",
+          "zone": "Main Entrance Gate",
+          "lighting": "NIGHT",
+          "description": "Unidentified person in dark hooded jacket still present at the main entrance gate, now stepping back along the approach road as perimeter strobe activates.",
+          "observations": [
+            {
+              "object_class": "person",
+              "subtype": "unknown_person",
+              "label": "Unidentified Person (Dark Hoodie)",
+              "signature_key": "person:unknown:dark-hoodie-g01",
+              "activity": "loitering",
+              "authorized": false,
+              "attributes": {"attire": "dark hooded jacket", "badge_status": "unverified", "carrying": "small flashlight"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-23T00:46:30Z", "latitude": 18.5189, "longitude": 73.8533, "altitude_m": 29.0, "speed_mps": 1.6, "heading_deg": 250.0, "battery_pct": 29.0, "signal_dbm": -57, "flight_mode": "NIGHT_TRACKING"}
+        },
+        {
+          "frame_id": "FRM-027",
+          "timestamp": "2026-12-23T01:18:00Z",
+          "zone": "Restricted Zone",
+          "lighting": "NIGHT",
+          "description": "CRITICAL: Unauthorised individual carrying a dark backpack detected inside the restricted zone storage compound adjacent to the backup generator fence.",
+          "observations": [
+            {
+              "object_class": "person",
+              "subtype": "intruder",
+              "label": "Unauthorised Intruder (Backpack)",
+              "signature_key": "person:intruder:backpack-rz01",
+              "activity": "intrusion",
+              "authorized": false,
+              "attributes": {"attire": "olive jacket", "carrying": "dark backpack", "badge_status": "unverified"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-23T01:18:00Z", "latitude": 18.5231, "longitude": 73.8590, "altitude_m": 34.0, "speed_mps": 2.1, "heading_deg": 100.0, "battery_pct": 27.0, "signal_dbm": -64, "flight_mode": "ALERT_ORBIT"}
+        },
+        {
+          "frame_id": "FRM-028",
+          "timestamp": "2026-12-23T01:19:45Z",
+          "zone": "Restricted Zone",
+          "lighting": "NIGHT",
+          "description": "Same unauthorised individual with dark backpack moving swiftly past the restricted zone transformer cabinet toward the northeast fence gap.",
+          "observations": [
+            {
+              "object_class": "person",
+              "subtype": "intruder",
+              "label": "Unauthorised Intruder (Backpack)",
+              "signature_key": "person:intruder:backpack-rz01",
+              "activity": "trespassing",
+              "authorized": false,
+              "attributes": {"attire": "olive jacket", "carrying": "dark backpack", "badge_status": "unverified"}
+            }
+          ],
+          "telemetry": {"timestamp": "2026-12-23T01:19:45Z", "latitude": 18.5234, "longitude": 73.8591, "altitude_m": 36.0, "speed_mps": 3.4, "heading_deg": 70.0, "battery_pct": 25.0, "signal_dbm": -66, "flight_mode": "ALERT_ORBIT"}
+        },
+        {
+          "frame_id": "FRM-029",
+          "timestamp": "2026-12-23T01:21:10Z",
+          "zone": "Perimeter Fencing",
+          "lighting": "NIGHT",
+          "description": "Drone tracking sweep experienced sudden wind gust near the northeast corner, pushing aircraft trajectory toward the East Substation No-Fly Zone boundary at elevated altitude.",
+          "observations": [],
+          "telemetry": {"timestamp": "2026-12-23T01:21:10Z", "latitude": 18.5246, "longitude": 73.8604, "altitude_m": 134.5, "speed_mps": 21.8, "heading_deg": 45.0, "battery_pct": 18.0, "signal_dbm": -82, "flight_mode": "RTH_OVERRIDE"}
+        },
+        {
+          "frame_id": "FRM-030",
+          "timestamp": "2026-12-23T01:23:00Z",
+          "zone": "Administrative Building",
+          "lighting": "NIGHT",
+          "description": "Drone returning safely over the administrative building courtyard after automatic geofence recovery. Perimeter floodlights illuminated; dock landing pad clear.",
+          "observations": [],
+          "telemetry": {"timestamp": "2026-12-23T01:23:00Z", "latitude": 18.5195, "longitude": 73.8580, "altitude_m": 24.0, "speed_mps": 4.2, "heading_deg": 220.0, "battery_pct": 16.5, "signal_dbm": -59, "flight_mode": "RETURN_TO_HOME"}
+        }
+      ]
+    },
+    {
+      "id": "SCENARIO_A",
+      "name": "Scenario A — Repeated Vehicle Appearance",
+      "code": "SCN-A",
+      "summary": "Blue pickup truck (partial plate 7729) appears at Main Entrance Gate (10:00), reappears in Parking Area (12:00), and cruises past Loading Area (14:10). Demonstrates persistent object IDs and consolidated historical reasoning.",
+      "frame_ids": ["FRM-001", "FRM-006", "FRM-007", "FRM-011", "FRM-014", "FRM-016"]
+    },
+    {
+      "id": "SCENARIO_B",
+      "name": "Scenario B — Midnight Loitering",
+      "code": "SCN-B",
+      "summary": "Unidentified person in dark hooded jacket lingers at Main Entrance Gate between 00:40 and 00:46 during restricted hours, triggering deduplicated after-hours and loitering alerts with full frame evidence.",
+      "frame_ids": ["FRM-021", "FRM-022", "FRM-023", "FRM-024", "FRM-025", "FRM-026"]
+    },
+    {
+      "id": "SCENARIO_C",
+      "name": "Scenario C — Restricted Zone Intrusion",
+      "code": "SCN-C",
+      "summary": "Unauthorised intruder carrying a dark backpack breaches the Restricted Zone compound after midnight, triggering a high-priority intrusion alert linked to supporting frames.",
+      "frame_ids": ["FRM-009", "FRM-020", "FRM-027", "FRM-028", "FRM-030"]
+    },
+    {
+      "id": "SCENARIO_D",
+      "name": "Scenario D — Normal Authorised Activity",
+      "code": "SCN-D",
+      "summary": "Routine daytime operations with authorised staff, forklift, and scheduled delivery van. Verifies zero unnecessary Critical/High security alerts are raised.",
+      "frame_ids": ["FRM-001", "FRM-002", "FRM-003", "FRM-004", "FRM-008", "FRM-012"]
+    },
+    {
+      "id": "SCENARIO_E",
+      "name": "Scenario E — Telemetry Anomaly",
+      "code": "SCN-E",
+      "summary": "Simulated drone crosses the prohibited East Substation No-Fly Zone, exceeds max altitude (120 m) and speed (18 m/s) limits, and dips below the battery safety floor (20%).",
+      "frame_ids": ["FRM-013", "FRM-019", "FRM-020", "FRM-029", "FRM-030"]
+    }
+  ]
+}
