@@ -1,5 +1,7 @@
 # AeroSentinel — Agentic Drone Security Analyst
 
+**Live Demo:** [project-aerosentinel-agentic-drone-security-analyst-my5pn46mpb.streamlit.app](https://project-aerosentinel-agentic-drone-security-analyst-my5pn46mpb.streamlit.app/)
+
 > **Prototype Notice:** All video-frame descriptions and drone telemetry streams are **simulated** using a deterministic, reproducible dataset (`data/demo_scenarios.json`). No live drone or physical camera is connected.
 
 AeroSentinel is an enterprise-style physical-AI security intelligence prototype built with Python, Streamlit, SQLite, Pandas, Plotly, and optional Google Gemini API integration. It demonstrates the full autonomous security monitoring pipeline:
